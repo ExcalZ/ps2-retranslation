@@ -2952,8 +2952,13 @@ loc_1F30:
 	move.b	(a6), d0
 	andi.w	#$7F, d0
 	bsr.w	loc_608A
+	if left_hand_attacks
+	jsr	(LH_StrikeMaps).l	; the left hand's strike mirrored (ext/lefthand.asm)
+	nop
+	else
 	move.l	(a6)+, $44(a0)
 	move.w	d5, $76(a0)
+	endif
 	moveq	#0, d0
 	move.b	(a6), d0
 	move.w	d0, $7A(a0)
@@ -2961,7 +2966,7 @@ loc_1F30:
 	move.w	#0, $1A(a0)
 	move.w	#2, $22(a0)
 	rts
-	
+
 loc_1F62:
 	move.w	#0, ($FFFFCC06).w
 	bclr	#0, 3(a0)

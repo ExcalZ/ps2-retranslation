@@ -5,6 +5,7 @@
 1. gentext.py writes work/dialogue.json and work/script.json into PSII_Disasm/ps2.asm
    (skipped with --no-gen);
    diafont.py writes the proportional face and its tables into PSII_Disasm/vwf/;
+   mirrormaps.py writes the left hand's mirrored sprite tables (PSII_Disasm/ext/lhmaps.asm);
 2. the assembler runs (asw + ps2p2bin, as PSII_Disasm/build.bat does);
 3. the header checksum is fixed in Python and the ROM is copied to `out.bin`
    (default: ps2en.bin in the repo root).
@@ -64,6 +65,8 @@ def main():
             raise SystemExit('gentext.py failed')
     import diafont            # the engine's face and tables (PSII_Disasm/vwf, not tracked)
     diafont.main()
+    import mirrormaps         # left_hand_attacks: ext/lhmaps.asm from the stock mappings
+    mirrormaps.main()
     assemble()
     import expand
     rom = open(BUILT, 'rb').read()

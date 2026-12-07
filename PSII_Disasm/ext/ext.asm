@@ -22,6 +22,7 @@
 	include	"ext/searchencounter.asm"
 	include	"ext/battlebox.asm"
 	include	"ext/macros.asm"
+	include	"ext/lefthand.asm"
 	if vwf_windows
 	include	"ext/wtstatic.asm"
 	endif

@@ -1016,6 +1016,24 @@ The battle window tiles fix (889f4d1). Result CRC32 `C86AD0A5`, internal checksu
 patches 54,500 (Rev A) and 54,516 bytes (first release), verified by re-applying. The ROM is
 the one the checks listed above ran on.
 
+## Done (2026-12-07): left-handed strikes (`left_hand_attacks`)
+
+A one-handed weapon in each hand strikes twice, and the stock game showed the same
+right-hand swing both times. The left hand's strike is now the right hand's mirrored: the
+character's attack frames and the weapon's strike sprites are reflected about the
+character's centre line with the sprites' H-flip bit, so no art is added. The weapon sprite
+sits 24 px left of the body (`$1C`), so it mirrors about +24. `tools/mirrormaps.py` generates
+the mirrored tables from the stock mappings into `ext/lhmaps.asm` (run by `sourcebuild.py`).
+One hook at `loc_1F30` (8 bytes for 8) calls `LH_StrikeMaps`: on the left hand's strike
+(the command slot's hand word 0) with a held weapon's strike set (Knife, Sword, Laser
+Sword, Bar, Laser Bar, Fire Staff) the weapon and the body take the mirrored tables, else
+the stock ones; thrown slashers and guns are unchanged. The mirrored body table keeps the
+stock idle, casting and gun frames. `work/scripts/lefthand.py` films a round: Eusis with two
+Knives and Nei with two Steel Bars, then (`LOADOUT=0:64,64;1:63,63`) two Laser Knives and two
+Laser Claws. Each left strike is the right one mirrored, the streak meeting the hand, over
+two rounds; the right strike after it is the stock one again. Build checks, checkstock,
+test_text.
+
 ## Findings that shape the translation
 
 * A message block is at most **255 bytes** unless it is the last of its bank; a whole
