@@ -1057,6 +1057,13 @@ pairing the right and left strikes, aligned on the first attack frame. Filmed: R
   mirrored flight (out of the raised screen-right hand, arcing up and right), her left-hand
   throw the stock flight with her mirrored casting frame (up and left). Filmed both.
 
+## Released (2026-12-07): v1.0.6
+
+Left-handed strikes, Huey's and Kainz's streak, Amia's slicer from the throwing hand
+(3a3cdb7, 3b16671, fc791aa). Result CRC32 `0423E0E2`, internal checksum `B446`; patches
+56,861 (Rev A) and 56,877 bytes (first release), verified by re-applying. The ROM is the
+one checkbuild, linecheck, gentext --check, checkstock and test_text ran on.
+
 ## Findings that shape the translation
 
 * A message block is at most **255 bytes** unless it is the last of its bank; a whole

@@ -87,6 +87,10 @@ is transliterated directly. Some of the changes players will notice first:
     shows each technique's TP cost.
   - Damage and healing numbers over their targets, and a wider battle
     message box that can show two lines.
+  - With a weapon in each hand, the second strike comes from the left
+    hand: the swing and its streak (or a thrown slicer's flight) are
+    mirrored. Huey's and Kainz's streak follows their swing, and Amia's
+    slicers leave from the hand that throws them.
   - Options on the Start button while on the field: Battle Speed and
     Message Speed, 1 (fast) to 5 (slow), and Damage Flash On/Off (the
     red flash when the party is hit), saved with the game.
@@ -308,6 +312,15 @@ supply your own copy of the game.
 --------------------------------------------------------------------------------
 
   v@VERSION@  -  @DATE@
+    - Left-handed strikes: with a one-handed weapon in each hand, the
+      second strike is drawn from the left hand, the swing and its
+      streak mirrored. A slicer thrown from the left hand flies the
+      other way.
+    - Huey's and Kainz's weapon streak now runs with their swing instead
+      of against it, and Amia's slicers leave from the hand that throws
+      them.
+
+  v1.0.5  -  24.11.2026
     - Fixed missing or cut off text in menus after playing for a while:
       the battle Macro window could lose its slot letters and parts of
       its commands.
