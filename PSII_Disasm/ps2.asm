@@ -3683,7 +3683,11 @@ loc_26B4:
 loc_26CC:
 	btst	#0, 3(a0)
 	bne.s	loc_26E0
+	if left_hand_attacks
+	jsr	(LH_EndAction).l	; and the stock sprite table again (ext/lefthand.asm)
+	else
 	move.w	#$128, $E(a0)
+	endif
 	move.w	#1, $22(a0)
 loc_26E0:
 	rts

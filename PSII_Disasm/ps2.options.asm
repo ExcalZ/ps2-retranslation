@@ -148,6 +148,13 @@ shop_equip_compare = 1
 ; slashers and guns keep the stock sprites.
 left_hand_attacks = 1
 
+; Huey's and Kainz's strike streak runs with their swing: their battle art
+; winds up over the other shoulder from the rest, and the stock game gives them
+; everyone's streak, running against it. Their streak is the mirrored one on
+; the right hand's strike (and the stock one on the left's). Needs
+; left_hand_attacks (its hook and mirrored weapon sprites).
+swing_streak_fix = 1
+
 ; ---------------------------------------------------------------------------
 ; FlamePurge's "Phantasy Star II Improvement" v4.5 (2024-10-21), everything but
 ; its script and name changes, reproduced from its IPS against Rev A.

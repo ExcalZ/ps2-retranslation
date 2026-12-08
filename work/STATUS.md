@@ -1034,6 +1034,24 @@ Laser Claws. Each left strike is the right one mirrored, the streak meeting the 
 two rounds; the right strike after it is the stock one again. Build checks, checkstock,
 test_text.
 
+## Done (2026-12-07): every member's left hand, slicers, Huey's and Kainz's streak
+
+`lefthand.py` now takes any party (`LOADOUT=id:right,left;...`) and writes a sheet per member
+pairing the right and left strikes, aligned on the first attack frame. Filmed: Rudger
+(Daggers), Anne (Scalpels, Fire Staves), Huey (Laconian Maces), Kainz (Daggers), Silka
+(Laconian Daggers), Amia (Knives, Slicers against four Giga Mosquitos, `FORMATION=5`).
+
+* **Slicers.** A throw uses the idle and casting frames, and the slicer's path is drawn into
+  the 27 frames of `Map_WpnSlasherThrown` (no motion code); Amia stands under the first
+  enemy. The left hand's throw now takes those frames mirrored (it arcs up and right, not up
+  and left) and her casting frame mirrored. Because the casting frame is also a technique's,
+  the stock table is now put back when any action ends (`LH_EndAction`, a second same-size
+  hook at `loc_26CC`), not left until the next strike.
+* **Huey and Kainz** (`swing_streak_fix`, the owner's call): their shared art winds up over
+  the screen-left shoulder, everyone else's over the screen-right, and the stock streak runs
+  from upper right to lower left for all - against their swing. Their right-hand streak is
+  now the mirrored one, their left-hand one the stock one.
+
 ## Findings that shape the translation
 
 * A message block is at most **255 bytes** unless it is the last of its bank; a whole
