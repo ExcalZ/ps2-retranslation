@@ -1051,6 +1051,11 @@ pairing the right and left strikes, aligned on the first attack frame. Filmed: R
   the screen-left shoulder, everyone else's over the screen-right, and the stock streak runs
   from upper right to lower left for all - against their swing. Their right-hand streak is
   now the mirrored one, their left-hand one the stock one.
+* **Amia's slicer from the throwing hand** (`swing_streak_fix`, the owner's call): the stock
+  flight leaves from beside her head on the side away from her raised arm. The thrown
+  slicer is flagged in `LH_WeaponMaps` (a third field); her right-hand throw now takes the
+  mirrored flight (out of the raised screen-right hand, arcing up and right), her left-hand
+  throw the stock flight with her mirrored casting frame (up and left). Filmed both.
 
 ## Findings that shape the translation
 

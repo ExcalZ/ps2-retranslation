@@ -12,14 +12,21 @@ LH_BodyMaps:
 	dc.l	LHMap_AnnaBattle
 	dc.l	LHMap_KainBattle
 	dc.l	LHMap_ShirBattle
-LH_WeaponMaps:
+LH_WeaponMaps:		; stock, mirrored, 1 if the stock sprites run against the hand
 	dc.l	Map_WeaponKnife, LHMap_WeaponKnife
+	dc.w	0
 	dc.l	Map_WeaponSword, LHMap_WeaponSword
+	dc.w	0
 	dc.l	Map_WpnLaserSwd, LHMap_WpnLaserSwd
+	dc.w	0
 	dc.l	Map_WeaponBar, LHMap_WeaponBar
+	dc.w	0
 	dc.l	Map_WpnLaserBar, LHMap_WpnLaserBar
+	dc.w	0
 	dc.l	Map_WpnFireStaff, LHMap_WpnFireStaff
+	dc.w	0
 	dc.l	Map_WpnSlasherThrown, LHMap_WpnSlasherThrown
+	dc.w	swing_streak_fix
 	dc.l	0
 
 	even

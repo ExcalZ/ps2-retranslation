@@ -151,8 +151,10 @@ left_hand_attacks = 1
 ; Huey's and Kainz's strike streak runs with their swing: their battle art
 ; winds up over the other shoulder from the rest, and the stock game gives them
 ; everyone's streak, running against it. Their streak is the mirrored one on
-; the right hand's strike (and the stock one on the left's). Needs
-; left_hand_attacks (its hook and mirrored weapon sprites).
+; the right hand's strike (and the stock one on the left's). And Amia's slicer
+; leaves from the hand that throws it: the stock flight starts on the side
+; away from her raised arm, so the right hand's throw takes the mirrored one.
+; Needs left_hand_attacks (its hook and mirrored weapon sprites).
 swing_streak_fix = 1
 
 ; ---------------------------------------------------------------------------

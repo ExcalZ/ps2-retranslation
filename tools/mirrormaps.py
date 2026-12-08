@@ -34,6 +34,10 @@ BODY_AXIS = 0
 WEAPONS = ['Map_WeaponKnife', 'Map_WeaponSword', 'Map_WpnLaserSwd', 'Map_WeaponBar',
            'Map_WpnLaserBar', 'Map_WpnFireStaff', 'Map_WpnSlasherThrown']
 WEAPON_AXIS = 24
+# weapons whose stock sprites run against the hand that throws them: the slicer leaves
+# from beside Amia's head on the side away from her raised arm. The flag is the option
+# that turns the correction on (0 or 1 when assembled).
+REVERSED = {'Map_WpnSlasherThrown': 'swing_streak_fix'}
 
 
 def num(s):
@@ -117,8 +121,9 @@ def generate():
            '; about the character\'s centre line. Do not edit.', '', '\teven',
            'LH_BodyMaps:']
     out += ['\tdc.l\tLH%s' % t for t in BODIES]
-    out += ['LH_WeaponMaps:']
-    out += ['\tdc.l\t%s, LH%s' % (t, t) for t in WEAPONS]
+    out += ['LH_WeaponMaps:\t\t; stock, mirrored, 1 if the stock sprites run against the hand']
+    for t in WEAPONS:
+        out += ['\tdc.l\t%s, LH%s' % (t, t), '\tdc.w\t%s' % REVERSED.get(t, '0')]
     out += ['\tdc.l\t0']
     done = set()
     frames_out = []

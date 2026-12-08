@@ -13,7 +13,10 @@
 ; swing_streak_fix: Huey and Kainz (one battle art) wind up over the other
 ; shoulder from the rest, but the stock game gives every character the same
 ; streak, which runs against their swing. Their streak is the mirrored one on
-; the right hand's strike, and so the stock one on the left hand's.
+; the right hand's strike, and so the stock one on the left hand's. Likewise
+; the slicer's stock flight leaves from beside Amia's head on the side away
+; from her raised arm: it is flagged in LH_WeaponMaps, and its flight is the
+; mirrored one on the right hand's throw.
 ; =============================================================================
 	if swing_streak_fix
 	if left_hand_attacks==0
@@ -52,9 +55,11 @@ LH_StrikeMaps:
 	beq.s	LH_Set			; not listed (a gun): as stock
 	cmp.l	(a1)+, d1
 	beq.s	+
-	addq.w	#4, a1
+	addq.w	#6, a1
 	bra.s	-
 +
+	move.w	4(a1), d1		; 1: the weapon's own sprites run against the hand
+	eor.b	d1, d4
 	tst.b	d4
 	beq.s	+
 	andi.l	#$FF000000, d0
